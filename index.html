@@ -74,7 +74,7 @@
       try {
         const [dataResponse, mapResponse] = await Promise.all([
           fetch('./rq1_happiness.json'),
-          fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
+          fetch('./countries.geojson')
         ]);
         if (!dataResponse.ok || !mapResponse.ok) throw new Error('数据或地图文件加载失败，请确认服务已启动且网络可用。');
         rows = await dataResponse.json();
